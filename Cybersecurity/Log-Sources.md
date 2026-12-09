@@ -51,3 +51,68 @@ For example, a file access event might look normal on its own. However, when com
 Centralising and correlating logs helps security analysts identify suspicious activity that might otherwise go unnoticed.
 
 This is one of the main problems that **SIEM (Security Information and Event Management)** technology aims to solve.
+
+# SIEM (Security Information and Event Management)
+
+SIEM is a security solution that collects logs from different sources, converts them into a consistent format, correlates events and detects suspicious activities.
+
+It helps security analysts monitor networks, investigate threats and respond to security alerts.
+
+## Core Features of SIEM
+
+### 1. Centralised Log Collection
+- Collects logs from endpoints, servers, firewalls and other devices.
+- Stores logs in one central location.
+- Logs can be collected through lightweight agents or APIs.
+- Analysts don't need to access every device individually.
+
+### 2. Log Parsing and Normalisation
+
+Logs from different devices have different formats.
+
+- **Parsing:** Breaks raw logs into individual fields, making them easier to understand.
+- **Normalisation:** Converts logs from different sources into a consistent format.
+
+### 3. Log Correlation
+
+Connects events from different log sources to identify relationships and suspicious patterns.
+
+Example:
+- A user logs in through a VPN from an unusual IP address.
+- They access shared documents.
+- They execute a PowerShell script.
+- The system makes an unusual outbound network connection.
+
+Individually, these events might seem normal. Together, they could indicate compromised credentials or possible data exfiltration.
+
+### 4. Real-Time Alerting
+
+- SIEM uses detection rules to identify suspicious activity.
+- Alerts are triggered when events match the rules.
+- Security analysts investigate the alerts.
+- Analysts can create new detection rules to identify additional threats.
+
+### 5. Dashboards and Reporting
+
+SIEM dashboards display useful security information in one place.
+
+Examples include:
+- Security alerts.
+- Failed login attempts.
+- System notifications.
+- Number of events collected.
+- Detection rules triggered.
+- Most visited domains.
+
+## Other SIEM Capabilities
+
+- Threat intelligence integration.
+- Data retention.
+- Searching and filtering logs.
+- Historical investigation.
+
+## Key Takeaway
+
+SIEM helps SOC analysts manage large volumes of security logs by collecting, parsing, normalising and correlating events.
+
+It makes it easier to detect suspicious activity and investigate potential security incidents.
