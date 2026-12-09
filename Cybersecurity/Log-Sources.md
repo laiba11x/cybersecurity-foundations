@@ -116,3 +116,159 @@ Examples include:
 SIEM helps SOC analysts manage large volumes of security logs by collecting, parsing, normalising and correlating events.
 
 It makes it easier to detect suspicious activity and investigate potential security incidents.
+
+## Common Log Sources
+
+Different devices generate logs that help security analysts monitor activity and investigate potential threats.
+
+### 1. Windows Machines
+
+- Windows records system and user activities in **Event Viewer**.
+- Each event type has a unique Event ID.
+- Logs can be forwarded to a SIEM for monitoring and investigation.
+
+Examples of recorded events:
+- User logins and failed login attempts.
+- Application errors.
+- Process and system activity.
+
+**Where to find logs:** Search for `Event Viewer` in Windows.
+
+### 2. Linux Machines
+
+Linux stores system events, errors, warnings and authentication activity in log files, commonly under `/var/log/`.
+
+Important locations:
+
+| Log location | Purpose |
+|---|---|
+| `/var/log/httpd` | HTTP server logs |
+| `/var/log/cron` | Scheduled task activity |
+| `/var/log/auth.log` | Authentication logs (Debian-based systems) |
+| `/var/log/secure` | Authentication logs (RHEL-based systems) |
+| `/var/log/kern` | Kernel-related events |
+
+### 3. Web Servers
+
+Web servers record incoming requests, responses and errors.
+
+Apache logs are commonly stored in:
+- `/var/log/apache`
+- `/var/log/httpd`
+
+Example Apache log:
+
+```text
+192.168.21.200 - - [21/March/2022:10:17:10 -0300] "GET /cgi-bin/try/ HTTP/1.0" 200 3395 "-" "Mozilla/5.0"
+```
+
+Information that can be extracted includes:
+- **IP address:** `192.168.21.200`
+- **Request method:** `GET`
+- **Requested path:** `/cgi-bin/try/`
+- **HTTP status code:** `200` (successful response)
+- **User-Agent:** Browser or client information.
+
+These logs help identify suspicious web requests and potential attacks.
+
+## SIEM Log Ingestion
+
+Log ingestion is the process of collecting and bringing logs into a SIEM solution for analysis.
+
+There are four common methods:
+
+### 1. Agent / Forwarder
+
+A lightweight tool is installed on an endpoint to collect important logs and send them to the SIEM.
+
+Example: Splunk Forwarder.
+
+### 2. Syslog
+
+A widely used protocol for collecting and forwarding log messages from devices such as servers, routers and firewalls to a central location.
+
+### 3. Manual Upload
+
+Logs can be uploaded manually into a SIEM for analysis. This is useful for investigating stored or offline log files.
+
+### 4. Port Forwarding
+
+The SIEM listens on a configured network port, and endpoints send their log data to that port.
+
+## Key Takeaway
+
+- Windows logs → Event Viewer.
+- Linux logs → `/var/log/`.
+- Web server logs → Apache access and error logs.
+- SIEM ingestion → Agent/Forwarder, Syslog, Manual Upload or Port Forwarding.
+
+## SIEM Detection Rules
+
+SIEM uses **detection rules** to identify suspicious activities by checking log events against predefined conditions.
+
+When the conditions are met, the SIEM triggers an alert for analysts to investigate.
+
+### Examples of Detection Rules
+
+| Activity | Detection rule / alert |
+|---|---|
+| Five failed login attempts within 10 seconds | Multiple Failed Login Attempts |
+| Successful login after multiple failures | Successful Login After Multiple Failed Attempts |
+| USB device plugged in | USB Device Connected |
+| Outbound traffic greater than 25 MB | Potential Data Exfiltration |
+
+Detection rules depend on the organisation's security policies and requirements.
+
+## Creating Detection Rules
+
+Rules use specific log fields and values to identify suspicious activity.
+
+### Use Case 1: Event Log Cleared
+
+Attackers may attempt to delete event logs to hide their activities.
+
+- **Log source:** WinEventLog
+- **Event ID:** 104
+- **Alert:** Event Log Cleared
+
+**Rule:** If the log source is WinEventLog AND the Event ID is 104, trigger an alert.
+
+### Use Case 2: WHOAMI Command Execution
+
+Attackers may use the `whoami` command to identify the current user after gaining access to a system.
+
+Useful fields:
+- **Log source:** WinEventLog
+- **Event ID:** 4688 (process creation)
+- **NewProcessName:** Contains `whoami`
+
+**Rule:** If the log source is WinEventLog AND Event ID is 4688 AND NewProcessName contains `whoami`, trigger an alert.
+
+## Alert Investigation
+
+When an alert is triggered, a SOC analyst investigates the related events and checks which detection rule conditions were met.
+
+The analyst determines whether the alert is a true positive or false positive.
+
+### True Positive
+
+An alert correctly identifies genuine suspicious or malicious activity.
+
+Possible actions:
+- Investigate further.
+- Contact the asset owner.
+- Isolate an infected or compromised host.
+- Block a suspicious IP address.
+
+### False Positive
+
+An alert identifies activity as suspicious when it is actually legitimate.
+
+Possible action:
+- Tune or update the detection rule to reduce similar false alerts.
+
+## Key Takeaway
+
+SIEM detection rules identify suspicious activity by matching log fields and values against predefined conditions.
+
+SOC analysts investigate triggered alerts, determine whether they are genuine threats and take appropriate action.
